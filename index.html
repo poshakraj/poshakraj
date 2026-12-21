@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<!-- poshakraj-version-v16-new-hoodies-first -->
+<!-- poshakraj-version-v17-mens-winter-new-first -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
@@ -4782,11 +4782,23 @@ function winterGroupKey(p){
   return null;
 }
 function winterProducts(){
-  /* ক্রম: আগে ছেলেদের, তারপর মেয়েদের, শেষে Kids Babyদের */
   var orderOf = {'winter-men':0, 'winter-women':1, 'winter-kids':2, 'winter-couple':3};
+  /* New ShopBase winter hoodies first in men's winter folder (2026-12-22) */
+  var firstIds = [1188, 1189, 1190, 1191, 1192, 1193];
   return PRODUCTS.filter(function(p){ return !!winterGroupKey(p); })
-    .sort(function(a, b){ return orderOf[winterGroupKey(a)] - orderOf[winterGroupKey(b)]; });
+    .sort(function(a, b){
+      var ga = orderOf[winterGroupKey(a)], gb = orderOf[winterGroupKey(b)];
+      if (ga !== gb) return ga - gb;
+      var ia = firstIds.indexOf(a.id), ib = firstIds.indexOf(b.id);
+      if (ia > -1 || ib > -1){
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      }
+      return 0;
+    });
 }
+
 function openWinterCategory(key){
   setBnavActiveCat('Winter');
   var all = winterProducts();
@@ -7511,7 +7523,7 @@ openDeepLinkFromUrl();
         window.location.protocol === 'https:' &&
         /(^|\.)netlify\.app$/i.test(window.location.hostname)){
       window.addEventListener('load', function(){
-        navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
+        navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
       });
     }
   } catch (e) {}
@@ -7643,7 +7655,7 @@ openDeepLinkFromUrl();
     document.body.appendChild(b);
     setTimeout(function(){if(b.parentNode&&!deferred)b.remove();},20000);
   }
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(function(){});});}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'}).catch(function(){});});}
   if(!window.matchMedia('(display-mode: standalone)').matches && /Android|iPhone|iPad/i.test(navigator.userAgent)){
     setTimeout(showBtn,3500);
   }
@@ -7659,7 +7671,7 @@ openDeepLinkFromUrl();
     if(reloaded) return; reloaded=true; location.reload();
   });
   function check(reg){ if(reg){ reg.update().catch(function(){}); } }
-  navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'})
+  navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'})
     .then(function(reg){
       check(reg);
       setInterval(function(){check(reg);}, 30*60*1000);
