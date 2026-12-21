@@ -2432,14 +2432,14 @@
             <div class="order-error" id="regPhoneError" role="alert"></div>
           </div>
           <div class="order-field">
-            <label for="regThana">থানা / উপজেলা <span class="req" aria-hidden="true">*</span></label>
-            <input id="regThana" name="thana" type="text" autocomplete="address-level2" placeholder="থানার নাম" aria-describedby="regThanaError" />
-            <div class="order-error" id="regThanaError" role="alert"></div>
-          </div>
-          <div class="order-field">
             <label for="regDistrict">জেলা <span class="req" aria-hidden="true">*</span></label>
             <input id="regDistrict" name="district" type="text" autocomplete="address-level1" placeholder="জেলার নাম" aria-describedby="regDistrictError" />
             <div class="order-error" id="regDistrictError" role="alert"></div>
+          </div>
+          <div class="order-field">
+            <label for="regThana">থানা / উপজেলা <span class="req" aria-hidden="true">*</span></label>
+            <input id="regThana" name="thana" type="text" autocomplete="address-level2" placeholder="থানার নাম" aria-describedby="regThanaError" />
+            <div class="order-error" id="regThanaError" role="alert"></div>
           </div>
           <div class="order-field full">
             <label for="regAddress">ঠিকানা <span class="req" aria-hidden="true">*</span></label>
@@ -2472,8 +2472,8 @@
         <div class="account-profile">
           <h4 id="reviewName"></h4>
           <p id="reviewPhone"></p>
-          <p id="reviewThana"></p>
           <p id="reviewDistrict"></p>
+          <p id="reviewThana"></p>
           <p id="reviewAddress"></p>
           <p>পাসওয়ার্ড: •••••• (সেট করা হয়েছে)</p>
         </div>
@@ -2508,6 +2508,7 @@
           <h4 id="profileName"></h4>
           <p id="profilePhone"></p>
           <p id="profileDistrict"></p>
+          <p id="profileThana"></p>
           <p id="profileAddress"></p>
         </div>
         <div class="account-actions">
@@ -6432,7 +6433,9 @@ function renderAccount(){
     document.getElementById('profileName').textContent = accountUser.name;
     document.getElementById('profilePhone').textContent = 'মোবাইল: ' + accountUser.phone;
     document.getElementById('profileDistrict').textContent =
-      'জেলা: ' + accountUser.district + '  |  থানা: ' + accountUser.thana;
+      'জেলা: ' + accountUser.district;
+    document.getElementById('profileThana').textContent =
+      'থানা: ' + accountUser.thana;
     document.getElementById('profileAddress').textContent =
       'ঠিকানা: ' + accountUser.address;
   }
@@ -6513,8 +6516,8 @@ function submitRegistration(e){
     passwordHash:hashAccountPassword(phone, password) };
   document.getElementById('reviewName').textContent = 'নাম: ' + name;
   document.getElementById('reviewPhone').textContent = 'মোবাইল নম্বর: ' + phone;
-  document.getElementById('reviewThana').textContent = 'থানা / উপজেলা: ' + thana;
   document.getElementById('reviewDistrict').textContent = 'জেলা: ' + district;
+  document.getElementById('reviewThana').textContent = 'থানা / উপজেলা: ' + thana;
   document.getElementById('reviewAddress').textContent = 'ঠিকানা: ' + address;
   renderAccount();
   var reviewEl = document.getElementById('registerReview');
