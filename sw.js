@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v13-district-first';
+const C='poshakraj-pwa-v15-shopbase-winter-hoodies';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
