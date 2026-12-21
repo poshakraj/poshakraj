@@ -1985,8 +1985,11 @@
   .account-submit{width:100%;border:0;border-radius:999px;background:linear-gradient(180deg,#12b76a,var(--green-deep));color:#fff;font:inherit;font-weight:700;font-size:16.5px;min-height:54px;padding:13px 20px;margin-top:18px;cursor:pointer;box-shadow:0 9px 22px rgba(11,122,62,.3)}
   .account-submit:active{transform:scale(.98)}
   .account-note{color:#5b6b60;font-size:13.5px;line-height:1.65;margin:12px 2px 0;text-align:center}
-  .wa-otp-box{grid-column:1/-1;background:#eef7f1;border:1.5px solid var(--green-line);border-radius:16px;padding:14px}
-  .wa-otp-box b{display:block;color:var(--green-ink);font-size:15.5px;margin-bottom:5px}
+  .wa-otp-box{grid-column:1/-1;background:#e7f8ee;border:2.5px solid #1eaa61;border-radius:16px;padding:15px;box-shadow:0 8px 22px rgba(30,170,97,.22)}
+  .wa-otp-box b{display:block;color:var(--green-ink);font-size:17.5px;margin-bottom:6px}
+  .wa-otp-required{display:inline-block;background:#d92d20;color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;vertical-align:2px;margin-left:6px}
+  .wa-otp-row label{display:block;font-weight:800;color:var(--green-ink);margin-bottom:7px}
+  .wa-otp-row input{width:100%;box-sizing:border-box;border:1.5px solid var(--green-line);border-radius:13px;padding:13px 14px;font:inherit;font-size:17px;letter-spacing:2px;background:#fff;color:var(--green-ink)}
   .wa-otp-box p{color:#41604d;font-size:13.5px;line-height:1.6;margin:0 0 11px}
   .wa-otp-row{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:start}
   .wa-otp-btn{border:0;border-radius:999px;background:#1eaa61;color:#fff;font:inherit;font-weight:700;font-size:14.5px;min-height:48px;padding:11px 16px;cursor:pointer;white-space:nowrap}
@@ -2420,7 +2423,7 @@
       <h3 id="accountTitle">রেজিস্ট্রেশন / লগইন</h3>
     </div>
     <div class="modal-body"><div class="account-body">
-      <p class="account-gate-note">আসসালামু আলাইকুম! প্রথমে রেজিস্ট্রেশন / লগইন করুন, তারপর পণ্য দেখতে ও অর্ডার করতে পারবেন।</p>
+      <p class="account-gate-note">আসসালামু আলাইকুম! প্রথমে রেজিস্ট্রেশন / লগইন করুন, তারপর পণ্য দেখতে ও অর্ডার করতে পারবেন। রেজিস্ট্রেশনে WhatsApp যাচাই কোড বাধ্যতামূলক — কোড ছাড়া রেজিস্ট্রেশন হবে না।</p>
       <div class="account-tabs" id="accountTabs" role="tablist" aria-label="রেজিস্ট্রেশন বা লগইন বেছে নিন">
         <button class="account-tab active" type="button" id="accountTabRegister" role="tab" aria-selected="true" onclick="return setAccountTab('register')">রেজিস্ট্রেশন</button>
         <button class="account-tab" type="button" id="accountTabLogin" role="tab" aria-selected="false" onclick="return setAccountTab('login')">লগইন</button>
@@ -2434,10 +2437,23 @@
             <div class="order-error" id="regNameError" role="alert"></div>
           </div>
           <div class="order-field full">
-            <label for="regPhone">মোবাইল নম্বর <span class="req" aria-hidden="true">*</span></label>
+            <label for="regPhone">WhatsApp মোবাইল নম্বর <span class="req" aria-hidden="true">*</span></label>
             <input id="regPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" aria-describedby="regPhoneError" />
             <div class="order-error" id="regPhoneError" role="alert"></div>
           </div>
+        <div class="wa-otp-box">
+          <b>WhatsApp যাচাই কোড <span class="wa-otp-required">বাধ্যতামূলক</span></b>
+          <p>যে নম্বরে WhatsApp আছে, সেই নম্বর দিয়েই রেজিস্ট্রেশন করুন।<br>1) নাম ও WhatsApp নম্বর লিখে “WhatsApp-এ কোড নিন” চাপুন।<br>2) WhatsApp-এ মেসেজটি Send করুন — আমরা ওই নম্বরেই 6 ডিজিটের কোড পাঠাব।<br>3) কোডটি এখানে বসান। <b style="display:inline;font-size:13.5px">কোড ছাড়া রেজিস্ট্রেশন হবে না।</b></p>
+          <div class="wa-otp-row">
+            <div>
+              <label for="regOtp">যাচাই কোড <span class="req" aria-hidden="true">*</span></label>
+              <input id="regOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 ডিজিটের কোড" aria-describedby="regOtpError" />
+              <div class="order-error" id="regOtpError" role="alert"></div>
+            </div>
+            <button class="wa-otp-btn" type="button" onclick="return requestWhatsAppCode()">WhatsApp-এ কোড নিন</button>
+          </div>
+          <div class="wa-otp-status" id="regOtpStatus" role="status"></div>
+        </div>
           <div class="order-field">
             <label for="regDistrict">জেলা <span class="req" aria-hidden="true">*</span></label>
             <input id="regDistrict" name="district" type="text" autocomplete="address-level1" placeholder="জেলার নাম" aria-describedby="regDistrictError" />
@@ -2469,19 +2485,6 @@
             </div>
             <div class="order-error" id="regPassword2Error" role="alert"></div>
           </div>
-        </div>
-        <div class="wa-otp-box">
-          <b>WhatsApp যাচাই কোড</b>
-          <p>প্রথমে উপরের তথ্য পূরণ করে “WhatsApp-এ কোড নিন” চাপুন। WhatsApp-এ মেসেজটি পাঠালে আমরা ওই নম্বরে 6 ডিজিটের কোড পাঠাব। কোডটি এখানে বসিয়ে রেজিস্ট্রেশন সম্পন্ন করুন।</p>
-          <div class="wa-otp-row">
-            <div>
-              <label for="regOtp">যাচাই কোড <span class="req" aria-hidden="true">*</span></label>
-              <input id="regOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 ডিজিটের কোড" aria-describedby="regOtpError" />
-              <div class="order-error" id="regOtpError" role="alert"></div>
-            </div>
-            <button class="wa-otp-btn" type="button" onclick="return requestWhatsAppCode()">WhatsApp-এ কোড নিন</button>
-          </div>
-          <div class="wa-otp-status" id="regOtpStatus" role="status"></div>
         </div>
         <button class="account-submit" type="submit">কোড যাচাই করে রেজিস্ট্রেশন করুন</button>
         <p class="account-note">রেজিস্ট্রেশন করলে অর্ডারের ফর্মে আপনার নাম, মোবাইল নম্বর ও ঠিকানা অটো বসে যাবে। এই ফোনে অ্যাকাউন্ট সেভ থাকবে; পরে মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p>
@@ -6436,7 +6439,8 @@ function loadStoredAccount(){
     var raw = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
     if (raw){
       var saved = JSON.parse(raw);
-      if (saved && saved.phone && saved.passwordHash) registeredAccount = saved;
+      if (saved && saved.phone && saved.passwordHash && saved.whatsappVerified) registeredAccount = saved;
+      else if (saved){ try { window.localStorage.removeItem(ACCOUNT_STORAGE_KEY); window.localStorage.removeItem(ACCOUNT_SESSION_KEY); } catch (e2) {} }
     }
     var loggedPhone = window.localStorage.getItem(ACCOUNT_SESSION_KEY);
     if (registeredAccount && loggedPhone && loggedPhone === registeredAccount.phone)
@@ -6547,9 +6551,11 @@ function submitRegistration(e){
   var phone = normalizeBdPhone(val('regPhone'));
   var password = document.getElementById('regPassword').value || '';
   var password2 = document.getElementById('regPassword2').value || '';
+  var otp = (document.getElementById('regOtp').value || '').replace(/[^0-9]/g, '');
   var ok = accountChecks([
     ['regName', name.length >= 3 ? '' : 'আপনার সম্পূর্ণ নাম লিখুন।'],
-    ['regPhone', phone ? '' : 'সঠিক 11 ডিজিটের মোবাইল নম্বর লিখুন (01 দিয়ে শুরু)।'],
+    ['regPhone', phone ? '' : 'সঠিক 11 ডিজিটের WhatsApp মোবাইল নম্বর লিখুন (01 দিয়ে শুরু)।'],
+    ['regOtp', otp.length === 6 ? '' : 'WhatsApp যাচাই কোড বাধ্যতামূলক। “WhatsApp-এ কোড নিন” চেপে WhatsApp-এ মেসেজ পাঠান, তারপর পাওয়া 6 ডিজিটের কোড এখানে বসান। কোড ছাড়া রেজিস্ট্রেশন হবে না।'],
     ['regDistrict', district.length >= 2 ? '' : 'জেলার নাম লিখুন।'],
     ['regThana', thana.length >= 2 ? '' : 'থানা/উপজেলার নাম লিখুন।'],
     ['regAddress', address.length >= 8 ? '' : 'সম্পূর্ণ ঠিকানা লিখুন।'],
@@ -6557,20 +6563,20 @@ function submitRegistration(e){
     ['regPassword2', password2 === password && password2 ? '' : 'কনফার্ম পাসওয়ার্ড আগের পাসওয়ার্ডের সঙ্গে মিলছে না।']
   ]);
   if (!ok) return false;
-  var otp = (document.getElementById('regOtp').value || '').replace(/[^0-9]/g, '');
   if (!waCodeRequestedPhone || waCodeRequestedPhone !== phone){
     setOrderError('regOtp', 'আগে “WhatsApp-এ কোড নিন” চাপুন, তারপর কোড বসান।');
-    document.getElementById('regOtp').focus();
+    var otpEl = document.getElementById('regOtp'); otpEl.scrollIntoView({ block:'center', behavior:'smooth' }); otpEl.focus();
     return false;
   }
   if (waCodeAttempts >= 5){
     setOrderError('regOtp', 'অনেকবার ভুল কোড দেওয়া হয়েছে। আবার WhatsApp-এ কোড নিন।');
+    var otpEl2 = document.getElementById('regOtp'); otpEl2.scrollIntoView({ block:'center', behavior:'smooth' }); otpEl2.focus();
     return false;
   }
   if (otp !== whatsAppCodeFor(phone, 0) && otp !== whatsAppCodeFor(phone, -1)){
     waCodeAttempts++;
     setOrderError('regOtp', 'কোড মিলছে না। WhatsApp-এ পাঠানো 6 ডিজিটের কোডটি ঠিকভাবে বসান।');
-    document.getElementById('regOtp').focus();
+    var otpEl = document.getElementById('regOtp'); otpEl.scrollIntoView({ block:'center', behavior:'smooth' }); otpEl.focus();
     return false;
   }
   setOrderError('regOtp', '');
