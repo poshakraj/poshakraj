@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<!-- poshakraj-version-v15-shopbase-winter-hoodies -->
+<!-- poshakraj-version-v16-new-hoodies-first -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
@@ -6044,7 +6044,7 @@ function bestSellersHtml(){
    Female Fashion পেজে সেদিন পোস্ট করা পণ্য।
    কার্ড, দাম-লুকানো ইনবক্স লিংক ও বিস্তারিত মোডাল — সবই বেস্ট সেলারের
    মতোই একই bestCard / PRODUCTS ডেটা থেকে আসে। */
-var NEW_ARRIVAL_IDS = [124, 170];
+var NEW_ARRIVAL_IDS = [1188, 1189, 1190, 1191, 1192, 1193];
 function renderNewArrival(){
   /* নতুন কালেকশন এখন হোমপেজে নয়, "নতুন পোস্ট" প্যানেলে —
      প্যানেল খোলা থাকলে তাজা আইডি দিয়ে আবার সাজিয়ে দেয় */
@@ -7511,7 +7511,7 @@ openDeepLinkFromUrl();
         window.location.protocol === 'https:' &&
         /(^|\.)netlify\.app$/i.test(window.location.hostname)){
       window.addEventListener('load', function(){
-        navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
+        navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
       });
     }
   } catch (e) {}
@@ -7643,7 +7643,7 @@ openDeepLinkFromUrl();
     document.body.appendChild(b);
     setTimeout(function(){if(b.parentNode&&!deferred)b.remove();},20000);
   }
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'}).catch(function(){});});}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(function(){});});}
   if(!window.matchMedia('(display-mode: standalone)').matches && /Android|iPhone|iPad/i.test(navigator.userAgent)){
     setTimeout(showBtn,3500);
   }
@@ -7659,7 +7659,7 @@ openDeepLinkFromUrl();
     if(reloaded) return; reloaded=true; location.reload();
   });
   function check(reg){ if(reg){ reg.update().catch(function(){}); } }
-  navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'})
+  navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'})
     .then(function(reg){
       check(reg);
       setInterval(function(){check(reg);}, 30*60*1000);
