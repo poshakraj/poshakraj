@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v21-newest-first';
+const C='poshakraj-pwa-v22-folder-newest-first';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(

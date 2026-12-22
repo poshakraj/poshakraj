@@ -3734,6 +3734,18 @@ function flatPager(list, gridId){
    ক্যাটাগরি টাইল, সার্চ আর সব প্রোডাক্ট পেজে grouped
    কার্ড আগের মতোই থাকে — এই ভাঙা শুধু সাবক্যাটাগরিতে। */
 function subcatDesignEntries(list){
+  /* ফোল্ডারের ভেতরে নতুন পণ্যের গ্রুপ সবার আগে
+     (বসের নির্দেশে, 2026-12-23): PRODUCTS তালিকায়
+     পরে যোগ হওয়া পণ্যই নতুন, তাই উল্টো ক্রমে সাজানো —
+     যেমন পলো টি-শার্ট ফোল্ডারে নতুন Striped Premium
+     Polo সবার আগে, তারপর আগের পলোগুলো। সব ফোল্ডারেই
+     একই নিয়ম (Men/Women/Gadget/Winter ইত্যাদি), নতুন
+     পণ্য যোগ হলেই নিজে থেকে ফোল্ডারের আগে চলে আসবে। */
+  var pos = {};
+  PRODUCTS.forEach(function(p, i){ pos[p.id] = i; });
+  list = list.slice().sort(function(a, b){
+    return (pos[b.id] || 0) - (pos[a.id] || 0);
+  });
   var entries = [], total = 0;
   list.forEach(function(p){
     var imgs = (p.images && p.images.length) ? p.images : [''];
