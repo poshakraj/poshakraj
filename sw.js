@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v22-folder-newest-first';
+const C='poshakraj-pwa-v23-removed-comb-blawless';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
