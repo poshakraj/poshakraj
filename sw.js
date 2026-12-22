@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v17-mens-winter-new-first';
+const C='poshakraj-pwa-v18-hoodie-photos-fix';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
