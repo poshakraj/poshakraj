@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v19-remove-bottom-inbox';
+const C='poshakraj-pwa-v20-striped-polo';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
