@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v18-hoodie-photos-fix';
+const C='poshakraj-pwa-v19-remove-bottom-inbox';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(

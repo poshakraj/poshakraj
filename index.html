@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<!-- poshakraj-version-v18-hoodie-photos-fix -->
+<!-- poshakraj-version-v19-remove-bottom-inbox -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
@@ -1998,7 +1998,7 @@
   @media(prefers-reduced-motion:reduce){.account-submit:active{transform:none}}
 
    /* প্রোফাইল নিচের মেনুর কোণে, ইনবক্সের পাশে (বসের নির্দেশে 2026-12-22) */
-   .bottomnav{grid-template-columns:repeat(7,1fr)}
+   .bottomnav{grid-template-columns:repeat(6,1fr)}
    @media (max-width:600px){.bnav-item{font-size:10.5px;padding:4px 0}.bnav-item svg{width:20px;height:20px}}
 
 /* v14 full clear photos: never crop product photos */
@@ -2580,10 +2580,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
     <span>নোটিশ</span>
   </button>
-  <a class="bnav-item" href="https://wa.me/8801712435166" target="_blank" rel="noopener" aria-label="ইনবক্স — WhatsApp-এ মেসেজ করুন">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5L5 5h14l2 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19v-5.5z"/><path d="M3 13.5h6l1.2 2h3.6l1.2-2h6"/></svg>
-    <span>ইনবক্স</span>
-  </a>
   <button class="bnav-item" data-nav="profile" onclick="return navGo('profile',this)" aria-label="প্রোফাইল দেখুন">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
     <span>প্রোফাইল</span>
@@ -7523,7 +7519,7 @@ openDeepLinkFromUrl();
         window.location.protocol === 'https:' &&
         /(^|\.)netlify\.app$/i.test(window.location.hostname)){
       window.addEventListener('load', function(){
-        navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
+        navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'}).catch(function(){ /* না হলেও সাইট চলবে */ });
       });
     }
   } catch (e) {}
@@ -7655,7 +7651,7 @@ openDeepLinkFromUrl();
     document.body.appendChild(b);
     setTimeout(function(){if(b.parentNode&&!deferred)b.remove();},20000);
   }
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).catch(function(){});});}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'}).catch(function(){});});}
   if(!window.matchMedia('(display-mode: standalone)').matches && /Android|iPhone|iPad/i.test(navigator.userAgent)){
     setTimeout(showBtn,3500);
   }
@@ -7671,7 +7667,7 @@ openDeepLinkFromUrl();
     if(reloaded) return; reloaded=true; location.reload();
   });
   function check(reg){ if(reg){ reg.update().catch(function(){}); } }
-  navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'})
+  navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'})
     .then(function(reg){
       check(reg);
       setInterval(function(){check(reg);}, 30*60*1000);
