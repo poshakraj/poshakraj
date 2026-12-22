@@ -3911,7 +3911,7 @@ function appendAllGroups(groups, from, to){
 function renderProducts(){
   var searchEl = document.getElementById('searchBox');
   var q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
-  var list = PRODUCTS.filter(function(p){
+  var list = PRODUCTS.slice().reverse().filter(function(p){
     if (!q) return true;
     var hay = [p.name, p.nameEn, p.cat, p.sub, p.tag, p.color, p.fabric]
       .filter(Boolean).join(' ').toLowerCase();
@@ -4792,7 +4792,7 @@ function winterProducts(){
         if (ib === -1) return -1;
         return ia - ib;
       }
-      return 0;
+      return b.id - a.id;
     });
 }
 
@@ -4841,7 +4841,7 @@ function openCategory(cat){
   if (cat === 'Bags') return openBagsCategory('');
   setBnavActiveCat(cat);
   var label = CAT_LABELS[cat] || cat;
-  var list = PRODUCTS.filter(function(p){ return p.cat === cat && !winterGroupKey(p); });
+  var list = PRODUCTS.filter(function(p){ return p.cat === cat && !winterGroupKey(p); }).reverse();
   listPager = list.length ? flatPager(list, 'catProducts') : null;
   return showCatView('category', label,
     list.length ? 'মোট ' + bn(list.length) + 'টি পণ্য' : 'শীঘ্রই আসছে',
@@ -7137,7 +7137,7 @@ function renderHomeRows(){
     if (!box) continue;
     var list = CAT_ROWS[c][1] === 'Winter'
       ? winterProducts()
-      : PRODUCTS.filter(function(x){ return x.cat === CAT_ROWS[c][1] && !winterGroupKey(x); });
+      : PRODUCTS.filter(function(x){ return x.cat === CAT_ROWS[c][1] && !winterGroupKey(x); }).reverse();
     if (CAT_ROWS[c][1] === 'Jewelry'){
       /* হোমপেজের জুয়েলারি সারিতে আগে আসল জুয়েলারি পণ্য
          (স্কিন কেয়ার/অন্যান্য টাইল জুয়েলারির ভেতরেই আছে) */

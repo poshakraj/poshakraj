@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v20-striped-polo';
+const C='poshakraj-pwa-v21-newest-first';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
