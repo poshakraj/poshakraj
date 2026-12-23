@@ -1962,6 +1962,12 @@
   @media(min-width:1000px){
     .wintersub-wrap .gsub-tiles{grid-template-columns:repeat(4,1fr);max-width:780px;margin-left:auto;margin-right:auto}
   }
+  /* শীতের ভাগের ভেতরের সাব-ফোল্ডার (2026-12-24):
+     মোবাইলে 3 কলামে বড় টাইল, যাতে লম্বা বাংলা নাম
+     (ডেনিম এন্ড প্যাডিং জ্যাকেট) পড়া যায় */
+  .wintergroup-wrap .gsub-tiles{grid-template-columns:repeat(3,1fr)}
+  @media(min-width:701px){.wintergroup-wrap .gsub-tiles{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:1000px){.wintergroup-wrap .gsub-tiles{grid-template-columns:repeat(6,1fr);max-width:none}}
   .cattile img{object-fit:contain;background:#fff}
   .drawer-link img{object-fit:contain;background:#f4fbf6}
 
@@ -4756,15 +4762,70 @@ function openBagsCategory(key){ return openSubCategory('Bags', key, BAGS_SUBCATS
    টাইলে টিপ দিলে শুধু ওই অপশনের পণ্য পুরো পেজে খোলে;
    টাইল বাছা না থাকলে শুধু 3টি টাইলই থাকে, নিচে
    "সব পণ্য" তালিকা নেই (বসের নির্দেশে, 2026-12-19)। */
-var WINTER_SUBCATS = [
-  {key:'winter-men', label:'ছেলেদের শীতের পোশাক', img:'https://poshakraj.netlify.app/assets/c06c47e7af8aac50.webp'},
-  {key:'winter-women', label:'মেয়েদের শীতের পোশাক', img:'https://poshakraj.netlify.app/assets/86d8fd58a610f203.webp'},
-  {key:'winter-kids', label:'বাচ্চাদের শীতের পোশাক', img:'https://poshakraj.netlify.app/assets/da1a93b31c5d1263.webp'},
-  {key:'winter-couple', label:'শীতের কাপল সেট', img:'https://poshakraj.netlify.app/assets/e8e4340e27ba8096.webp'}
+/* Winter Collection তিন ভাগে (বসের নির্দেশে, 2026-12-24):
+   Confidence Reseller BD-র ক্যাটাগরি গঠনের মতো শীতের
+   কালেকশন এখন জেন্টস উইন্টার / লেডিস উইন্টার / কিডস
+   উইন্টার — প্রতিটার ভেতরে আলাদা আলাদা সাব-ফোল্ডার।
+   শীতের কাপল সেট লেডিস উইন্টারের ভেতরের ফোল্ডার।
+   প্রোডাক্টের রেকর্ড একটাই (মোট 888টি, শীতের 99টি) —
+   winterGroupKey বলে কোন ভাগে, winterFolderKey বলে
+   কোন সাব-ফোল্ডারে। দাম/ছবি/বিবরণ কিছু বদলায়নি,
+   ফোল্ডারের ভেতরে নতুন প্রোডাক্ট সবার আগে
+   (subcatDesignEntries-এর নিয়মেই — অ্যাডিডাস হুডি
+   জেন্টস হুডি ফোল্ডারের প্রথমে)। খালি ফোল্ডারেও টিপ
+   দিলে "শীঘ্রই আসছে" দেখায়। */
+var WINTER_GROUPS = [
+  {key:'winter-men', label:'জেন্টস উইন্টার', img:'https://poshakraj.netlify.app/assets/c06c47e7af8aac50.webp'},
+  {key:'winter-women', label:'লেডিস উইন্টার', img:'https://poshakraj.netlify.app/assets/86d8fd58a610f203.webp'},
+  {key:'winter-kids', label:'কিডস উইন্টার', img:'https://poshakraj.netlify.app/assets/da1a93b31c5d1263.webp'}
 ];
+var WINTER_FOLDERS = {
+  'winter-men': [
+    {key:'solid-hoodie', label:'সলিড হুডি'},
+    {key:'gents-hoodie', label:'জেন্টস হুডি'},
+    {key:'gents-jacket', label:'জেন্টস জ্যাকেট'},
+    {key:'hoodie-jacket-set', label:'হুডি এন্ড জ্যাকেট সেট'},
+    {key:'long-sleeve-tshirt', label:'লং স্লিভ টিশার্ট'},
+    {key:'long-sleeve-tshirt-combo', label:'লং স্লিভ টিশার্ট কম্বো'},
+    {key:'gents-sweater', label:'জেন্টস সোয়েটার'},
+    {key:'denim-padding-jacket', label:'ডেনিম এন্ড প্যাডিং জ্যাকেট'},
+    {key:'shawl', label:'শাল'},
+    {key:'trouser', label:'ট্রাউজার'},
+    {key:'pant', label:'প্যান্ট'},
+    {key:'winter-cap', label:'উইন্টার ক্যাপ'}
+  ],
+  'winter-women': [
+    {key:'ladies-sweatshirt', label:'লেডিস সোয়েটশার্ট'},
+    {key:'ladies-sherpa-denim', label:'লেডিস শেরপা এন্ড ডেনিম'},
+    {key:'ladies-hoodie', label:'লেডিস হুডি'},
+    {key:'couple-set', label:'শীতের কাপল সেট'},
+    {key:'overcoat', label:'ওভারকোট ও পঞ্চো'},
+    {key:'socks-cap', label:'মোজা ও ক্যাপ'},
+    {key:'ladies-jacket', label:'লেডিস জ্যাকেট'},
+    {key:'ladies-pant', label:'নারীদের প্যান্ট'},
+    {key:'ladies-shawl', label:'শাল'}
+  ],
+  'winter-kids': [
+    {key:'baby-winter-clothing', label:'বেবি শীতের পোশাক'},
+    {key:'baby-gents-hoodie', label:'বেবি জেন্টস হুডি'},
+    {key:'baby-girls-hoodie', label:'বেবি গার্লস হুডি'},
+    {key:'baby-shoes', label:'বেবি জুতা'},
+    {key:'baby-overcoat', label:'বেবি ওভারকোট'},
+    {key:'baby-hoodie-set', label:'বেবি হুডি সেট'},
+    {key:'girls-tshirt-pant', label:'গার্লস টি-শার্ট এন্ড প্যান্ট'},
+    {key:'baby-socks', label:'বেবি মোজা'}
+  ]
+};
+/* ডিপ-লিংকের জন্য সব ফোল্ডারের তালিকা একসাথে */
+var WINTER_SUBCATS = WINTER_GROUPS.slice();
+WINTER_GROUPS.forEach(function(g){
+  (WINTER_FOLDERS[g.key] || []).forEach(function(f){
+    WINTER_SUBCATS.push({key:g.key + '/' + f.key, label:f.label, img:g.img});
+  });
+});
 function winterGroupKey(p){
   var sub = p.sub || '';
-  if (sub === 'শীতের কাপল সেট') return 'winter-couple';
+  if (sub === 'শীতের কাপল সেট') return 'winter-women';
   if (p.cat === 'Men'){
     if (p.id === 145) return 'winter-men';
     if (['শীতের হুডি', 'জ্যাকেট ও ভেস্ট', 'সোয়েটশার্ট ও সোয়েটার', 'জেন্টস হুডি', 'সলিড হুডি', 'জেন্টস জ্যাকেট', 'ডেনিম এন্ড প্যাডিং জ্যাকেট', 'হুডি এন্ড জ্যাকেট সেট', 'জেন্টস সুয়েটার', 'লং স্লীভ টিশার্ট', 'লং স্লিভ টিশার্ট কম্বো', 'ট্রাউজার', 'প্যান্ট', 'শাল'].indexOf(sub) > -1) return 'winter-men';
@@ -4772,14 +4833,6 @@ function winterGroupKey(p){
   }
   if (p.id === 174) return 'winter-men';
   if (p.cat === 'Women'){
-    /* মহিলাদের সব শীতের পোশাক শুধু Winter Collection-এর
-       মেয়েদের ফোল্ডারেই থাকবে, Women's Fashion-এ নয়
-       (বসের নির্দেশে, 2026-12-21): লেডিস হুডি 15 +
-       সোয়েটশার্ট ও সোয়েটার 3 + ওভারকোট ও পঞ্চো 3 +
-       জ্যাকেট ও ভেস্ট 1 + শাল 1 + মোজা ও ক্যাপ 5 = 28টি
-       মেয়েদের ফোল্ডারে, আর শীতের কাপল সেট 4টি কাপল
-       ফোল্ডারে। নতুন শীতের পণ্য এলেও নাম/sub দেখেই
-       ধরা পড়বে, যাতে Women's Fashion-এ রয়ে না যায়। */
     if (['লেডিস হুডি', 'সোয়েটশার্ট ও সোয়েটার', 'কাপল সেট', 'কাপল হুডি সেট', 'ওভারকোট ও পঞ্চো', 'জ্যাকেট ও ভেস্ট', 'লেডিস জ্যাকেট', 'শীতের পোশাক', 'সোয়েটার', 'কার্ডিগান', 'হুডি', 'শাল', 'মোজা ও ক্যাপ'].indexOf(sub) > -1) return 'winter-women';
     var wname = (p.name || '') + ' ' + sub;
     if (/হুডি|hoodie|সোয়েটার|sweater|সোয়েটশার্ট|sweatshirt|জ্যাকেট|jacket|শেরপা|sherpa|পঞ্চো|poncho|ওভারকোট|overcoat|কার্ডিগান|cardigan|শীতের|winter|মোজা|socks/i.test(wname)) return 'winter-women';
@@ -4792,54 +4845,127 @@ function winterGroupKey(p){
   }
   return null;
 }
+/* কোন শীতের প্রোডাক্ট কোন সাব-ফোল্ডারে যাবে — sub আর
+   নাম দেখে ঠিক হয়, যাতে নতুন প্রোডাক্ট এলেও নিজে
+   থেকেই ঠিক ফোল্ডারে পড়ে, কোনোটা হারায় না। */
+function winterFolderKey(p){
+  var group = winterGroupKey(p);
+  if (!group) return '';
+  var sub = p.sub || '', name = p.name || '';
+  if (group === 'winter-men'){
+    if (p.id === 174 || sub === 'উইন্টার ক্যাপ') return 'winter-cap';
+    if (sub === 'সলিড হুডি') return 'solid-hoodie';
+    if (sub === 'হুডি এন্ড জ্যাকেট সেট' || p.id === 145) return 'hoodie-jacket-set';
+    if (sub === 'লং স্লিভ টিশার্ট কম্বো') return 'long-sleeve-tshirt-combo';
+    if (sub === 'লং স্লীভ টিশার্ট' || sub === 'লং স্লিভ টিশার্ট') return 'long-sleeve-tshirt';
+    if (sub === 'জেন্টস সুয়েটার' || sub === 'জেন্টস সোয়েটার' || sub === 'সোয়েটশার্ট ও সোয়েটার') return 'gents-sweater';
+    if (sub === 'শাল') return 'shawl';
+    if (sub === 'ট্রাউজার') return 'trouser';
+    if (sub === 'প্যান্ট') return 'pant';
+    if (sub === 'ডেনিম এন্ড প্যাডিং জ্যাকেট' || /প্যাডিং|padding/i.test(name)) return 'denim-padding-jacket';
+    if (sub === 'জেন্টস জ্যাকেট' || sub === 'জ্যাকেট ও ভেস্ট') return 'gents-jacket';
+    if (sub === 'জেন্টস হুডি' || sub === 'শীতের হুডি') return 'gents-hoodie';
+    if (/হুডি|hoodie/i.test(name)) return 'gents-hoodie';
+    return 'gents-jacket';
+  }
+  if (group === 'winter-women'){
+    if (sub === 'শীতের কাপল সেট' || sub === 'কাপল সেট' || sub === 'কাপল হুডি সেট') return 'couple-set';
+    if (sub === 'ওভারকোট ও পঞ্চো' || /ওভারকোট|overcoat|পঞ্চো|poncho/i.test(name)) return 'overcoat';
+    if (sub === 'মোজা ও ক্যাপ' || /মোজা|socks/i.test(name)) return 'socks-cap';
+    if (sub === 'শাল' || /(^|\s)শাল(\s|$)|shawl/i.test(name)) return 'ladies-shawl';
+    if (sub === 'সোয়েটশার্ট ও সোয়েটার' || sub === 'সোয়েটার' || sub === 'কার্ডিগান') return 'ladies-sweatshirt';
+    if (/শেরপা|sherpa/i.test(name) || /ডেনিম.*জ্যাকেট|denim.*jacket/i.test(name)) return 'ladies-sherpa-denim';
+    if (sub === 'লেডিস জ্যাকেট' || sub === 'জ্যাকেট ও ভেস্ট') return 'ladies-jacket';
+    if (sub === 'লেডিস প্যান্ট' || sub === 'নারীদের প্যান্ট') return 'ladies-pant';
+    return 'ladies-hoodie';
+  }
+  /* কিডস উইন্টার */
+  if (sub === 'মোজা' || /মোজা|socks/i.test(name)) return 'baby-socks';
+  if (/জুতা|shoe/i.test(name)) return 'baby-shoes';
+  if (/ওভারকোট|overcoat/i.test(name)) return 'baby-overcoat';
+  if (p.id === 126 || p.id === 173 || /হুডি সেট|hoodie set|jacket\+hoodie/i.test(name)) return 'baby-hoodie-set';
+  if (/গার্লস|girls/i.test(name) && /টি-শার্ট|t-?shirt/i.test(name)) return 'girls-tshirt-pant';
+  if (/গার্লস|girls/i.test(name) && /হুডি|hoodie/i.test(name)) return 'baby-girls-hoodie';
+  if (/জেন্টস|gents|boys/i.test(name) && /হুডি|hoodie/i.test(name)) return 'baby-gents-hoodie';
+  return 'baby-winter-clothing';
+}
 function winterProducts(){
-  var orderOf = {'winter-men':0, 'winter-women':1, 'winter-kids':2, 'winter-couple':3};
-  /* New ShopBase winter hoodies first in men's winter folder (2026-12-22) */
-  var firstIds = [1188, 1189, 1190, 1191, 1192, 1193];
+  var orderOf = {'winter-men':0, 'winter-women':1, 'winter-kids':2};
   return PRODUCTS.filter(function(p){ return !!winterGroupKey(p); })
     .sort(function(a, b){
       var ga = orderOf[winterGroupKey(a)], gb = orderOf[winterGroupKey(b)];
       if (ga !== gb) return ga - gb;
-      var ia = firstIds.indexOf(a.id), ib = firstIds.indexOf(b.id);
-      if (ia > -1 || ib > -1){
-        if (ia === -1) return 1;
-        if (ib === -1) return -1;
-        return ia - ib;
-      }
       return b.id - a.id;
     });
 }
-
+function winterTileHtml(key, label, img, count){
+  return '<button class="gsub-tile" data-sub-open="Winter:' + key + '" onclick="return openWinterCategory(\'' + key + '\')" aria-label="' + esc(label) + ' — ' + bn(count) + 'টি পণ্য">' +
+    '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" />' +
+    '<span class="gsub-label">' + esc(label) + '</span>' +
+    '<span class="gsub-count">' + bn(count) + 'টি</span></button>';
+}
 function openWinterCategory(key){
   setBnavActiveCat('Winter');
+  key = String(key || '');
+  /* আগের লিংক (?sub=Winter:winter-couple) এখন লেডিস
+     উইন্টারের শীতের কাপল সেট ফোল্ডারে যাবে */
+  if (key === 'winter-couple') key = 'winter-women/couple-set';
   var all = winterProducts();
+  /* সাব-ফোল্ডার খোলা: key = "winter-men/gents-hoodie" */
+  if (key.indexOf('/') > -1){
+    var parts = key.split('/');
+    var group = null, folder = null;
+    WINTER_GROUPS.forEach(function(g){ if (g.key === parts[0]) group = g; });
+    if (group) (WINTER_FOLDERS[group.key] || []).forEach(function(f){ if (f.key === parts[1]) folder = f; });
+    if (group && folder){
+      var flist = all.filter(function(p){
+        return winterGroupKey(p) === group.key && winterFolderKey(p) === folder.key;
+      });
+      listPager = flist.length ? subcatPager(flist, 'wintersubProducts') : null;
+      return showCatView('category', folder.label,
+        group.label + ' — ' + bn(subcatDesignTotal(flist)) + 'টি ডিজাইন',
+        subcatFullHtml('wintersub-wrap', folder, flist, 'wintersubProducts'),
+        'Winter:' + group.key);
+    }
+    key = group ? group.key : '';
+  }
+  /* একটা ভাগ খোলা (জেন্টস/লেডিস/কিডস উইন্টার):
+     ভেতরের সাব-ফোল্ডারগুলোর টাইল */
+  var activeGroup = null;
+  WINTER_GROUPS.forEach(function(g){ if (g.key === key) activeGroup = g; });
+  if (activeGroup){
+    var gcount = 0;
+    var tiles = (WINTER_FOLDERS[activeGroup.key] || []).map(function(f){
+      var items = all.filter(function(p){
+        return winterGroupKey(p) === activeGroup.key && winterFolderKey(p) === f.key;
+      });
+      gcount += items.length;
+      /* ফোল্ডারের ছবি: ওই ফোল্ডারের সবচেয়ে নতুন
+         প্রোডাক্টের প্রথম ছবি; খালি ফোল্ডারে ভাগের ছবি */
+      var newest = null, newestPos = -1;
+      items.forEach(function(p){
+        var pos = PRODUCTS.indexOf(p);
+        if (pos > newestPos){ newestPos = pos; newest = p; }
+      });
+      var img = (newest && newest.images && newest.images[0]) || activeGroup.img;
+      return winterTileHtml(activeGroup.key + '/' + f.key, f.label, img, items.length);
+    }).join('');
+    listPager = null;
+    return showCatView('category', activeGroup.label,
+      'মোট ' + bn(gcount) + 'টি পণ্য',
+      '<div class="gsub-wrap wintersub-wrap wintergroup-wrap"><div class="gsub-tiles">' + tiles + '</div></div>',
+      'Winter');
+  }
+  /* Winter Collection-এর প্রথম পেজ: শুধু তিন ভাগের টাইল */
   var counts = {};
   all.forEach(function(p){ var k = winterGroupKey(p); counts[k] = (counts[k] || 0) + 1; });
-  var active = null;
-  WINTER_SUBCATS.forEach(function(s){ if (s.key === key) active = s; });
-  /* টাইল বাছা না থাকলে শুধু 3টি অপশনের টাইলই থাকে,
-     নিচে "সব পণ্য" তালিকা নেই (বসের নির্দেশে,
-     2026-12-19 — সব ক্যাটাগরিতেই একই নিয়ম) */
-  var list = active
-    ? all.filter(function(p){ return winterGroupKey(p) === active.key; })
-    : [];
-  var tiles = WINTER_SUBCATS.map(function(s){
-    var on = !!(active && active.key === s.key);
-    return '<button class="gsub-tile' + (on ? ' active' : '') + '" data-sub-open="Winter:' + (on ? '' : s.key) + '" onclick="return openWinterCategory(\'' + (on ? '' : s.key) + '\')" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(s.label) + ' — ' + bn(counts[s.key] || 0) + 'টি পণ্য">' +
-      '<img src="' + s.img + '" alt="" loading="lazy" decoding="async" />' +
-      '<span class="gsub-label">' + esc(s.label) + '</span>' +
-      '<span class="gsub-count">' + bn(counts[s.key] || 0) + 'টি</span></button>';
+  var gtiles = WINTER_GROUPS.map(function(g){
+    return winterTileHtml(g.key, g.label, g.img, counts[g.key] || 0);
   }).join('');
-  listPager = (active && list.length) ? subcatPager(list, 'wintersubProducts') : null;
-  /* ছেলেদের/মেয়েদের/Kids — যেকোনো অপশনে টিপ দিলে
-     ওই অপশনটাই পুরো পেজ হয়ে খোলে, তার সব ছবি
-     সামনে আসে (বসের নির্দেশে, 2026-12-18) */
-  if (active) return showCatView('category', active.label,
-    active.label + ' — ' + bn(subcatDesignTotal(list)) + 'টি ডিজাইন',
-    subcatFullHtml('wintersub-wrap', active, list, 'wintersubProducts'), 'Winter');
+  listPager = null;
   return showCatView('category', 'Winter Collection',
     'মোট ' + bn(all.length) + 'টি পণ্য',
-    '<div class="gsub-wrap wintersub-wrap"><div class="gsub-tiles">' + tiles + '</div></div>');
+    '<div class="gsub-wrap wintersub-wrap"><div class="gsub-tiles">' + gtiles + '</div></div>');
 }
 
 function openCategory(cat){
@@ -4964,7 +5090,8 @@ function goBackOne(){
   if (isOpen('productModal')){ closeModal(); return false; }
   if (isOpen('infoModal')){ closeInfo(); return false; }
   if (isOpen('catView')){
-    if (catViewBackCat === 'Winter') openWinterCategory('');
+    if (catViewBackCat.indexOf('Winter:') === 0) openWinterCategory(catViewBackCat.slice(7));
+    else if (catViewBackCat === 'Winter') openWinterCategory('');
     else if (catViewBackCat === 'Men') openMenCategory('');
     else if (catViewBackCat === 'Women') openWomenCategory('');
     else if (catViewBackCat === 'Gadget') openGadgetCategory('');
@@ -7338,7 +7465,7 @@ function openDeepLinkProduct(idRaw){
      থাকে, যাতে ‹ অ্যারোতে এক টিপে ফোল্ডারেই ফেরা যায় */
   var winterKey = winterGroupKey(p);
   if (winterKey){
-    openWinterCategory(winterKey);
+    openWinterCategory(winterKey + '/' + winterFolderKey(p));
   } else {
     var byCat = {
       Men: [MEN_SUBCATS, menSubcatKey, openMenCategory],

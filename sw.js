@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v25-adidas-premium-hoodie';
+const C='poshakraj-pwa-v26-winter-folders';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
