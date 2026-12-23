@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v23-removed-comb-blawless';
+const C='poshakraj-pwa-v24-sherpa-jacket';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
