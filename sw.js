@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v28-new-products';
+const C='poshakraj-pwa-v29-dropbazar';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
