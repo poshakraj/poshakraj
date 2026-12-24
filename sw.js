@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v26-winter-folders';
+const C='poshakraj-pwa-v27-baby-winter';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
