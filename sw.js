@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v29-dropbazar';
+const C='poshakraj-pwa-v30-fur-hood-cap-first';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
