@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v34-seo-2026-12-26';
+const C='poshakraj-pwa-v35-seo-en-2026-12-26';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
