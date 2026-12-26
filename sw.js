@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v36-google-verify-2026-12-26';
+const C='poshakraj-pwa-v37-new-products-2026-12-27';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
