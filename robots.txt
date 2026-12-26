@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /poshakraj/
+
+Sitemap: https://poshakraj.github.io/poshakraj/sitemap.xml
