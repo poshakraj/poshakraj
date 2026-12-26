@@ -1781,6 +1781,24 @@
     .catgrid-head,.rowpanel .rowhead{border-radius:12px;padding:7px 11px;margin-bottom:10px}
   }
 
+  /* Winter Collection-এর প্রথম পেজ হোমপেজের মতো
+     (বসের নির্দেশে, 2026-12-26): ঢুকলেই একে একে তিনটা
+     অংশ — Male Winter Collection, Female Winter
+     Collection, Kids Winter Collection — প্রতিটার মাথায়
+     হোমপেজের মতো সবুজ বার, নিচে ওই ভাগের প্রোডাক্ট
+     কার্ডের সারি পাশে সরানো যায়। বারের "সবগুলো দেখুন"
+     চাপলে ওই ভাগের সাব-ফোল্ডারের পেজ আগের মতোই খোলে। */
+  #catProducts .winter-sec{grid-column:1/-1;margin-top:2px}
+  #catProducts .winter-sec:first-child{margin-top:0}
+  .winter-rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .winter-rail::-webkit-scrollbar{display:none}
+  .winter-rail>.product{flex:0 0 calc((100% - 24px)/4);min-width:0;scroll-snap-align:start}
+  @media(min-width:1000px){
+    .winter-rail{gap:12px}
+    .winter-rail>.product{flex-basis:calc((100% - 60px)/6)}
+  }
+
 
   /* ===== প্রধান ক্যাটাগরি 12টি (বসের নির্দেশে, 2026-12-19 Foods
      Home & Lifestyle থেকে বের করে আলাদা ক্যাটাগরি) =====
@@ -5000,16 +5018,34 @@ function openWinterCategory(key){
       '<div class="gsub-wrap wintersub-wrap wintergroup-wrap"><div class="gsub-tiles">' + tiles + '</div></div>',
       'Winter');
   }
-  /* Winter Collection-এর প্রথম পেজ: শুধু তিন ভাগের টাইল */
-  var counts = {};
-  all.forEach(function(p){ var k = winterGroupKey(p); counts[k] = (counts[k] || 0) + 1; });
-  var gtiles = WINTER_GROUPS.map(function(g){
-    return winterTileHtml(g.key, g.label, g.img, counts[g.key] || 0);
+  /* Winter Collection-এর প্রথম পেজ (বসের নির্দেশে,
+     2026-12-26): হোমপেজের মতো সাজানো — একে একে তিনটা
+     অংশ, প্রতিটার মাথায় সবুজ বার (Male / Female / Kids
+     Winter Collection), নিচে ওই ভাগের সবচেয়ে নতুন
+     প্রোডাক্টের কার্ডের সারি পাশে সরানো যায়। বারের
+     "সবগুলো দেখুন" চাপলে ওই ভাগের সাব-ফোল্ডারের পেজ
+     আগের মতোই খোলে; কার্ডে চাপলে প্রোডাক্টের ভেতরের
+     পেজ। প্রোডাক্ট/দাম/ছবি কিছু বদলায়নি, কার্ডে দাম
+     দেখানো হয় না (হোমপেজের নিয়মই)। */
+  var WINTER_SEC_TITLES = {
+    'winter-men':'Male Winter Collection',
+    'winter-women':'Female Winter Collection',
+    'winter-kids':'Kids Winter Collection'
+  };
+  var sections = WINTER_GROUPS.map(function(g){
+    var items = all.filter(function(p){ return winterGroupKey(p) === g.key; })
+      .sort(function(a, b){ return PRODUCTS.indexOf(b) - PRODUCTS.indexOf(a); })
+      .slice(0, 12);
+    var cards = items.map(productCard).join('');
+    return '<section class="rowpanel winter-sec" aria-label="' + esc(WINTER_SEC_TITLES[g.key]) + '">' +
+      '<div class="rowhead"><h2>' + esc(WINTER_SEC_TITLES[g.key]) + '</h2>' +
+      '<button class="seeall" data-sub-open="Winter:' + g.key + '" onclick="return openWinterCategory(\'' + g.key + '\')">সবগুলো দেখুন →</button></div>' +
+      '<div class="winter-rail rowgrid">' + cards + '</div></section>';
   }).join('');
   listPager = null;
   return showCatView('category', 'Winter Collection',
     'মোট ' + bn(all.length) + 'টি পণ্য',
-    '<div class="gsub-wrap wintersub-wrap"><div class="gsub-tiles">' + gtiles + '</div></div>');
+    sections);
 }
 
 function openCategory(cat){
