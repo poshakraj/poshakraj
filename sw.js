@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v38-couple-2026-12-27';
+const C='poshakraj-pwa-v39-couple2-2026-12-27';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
