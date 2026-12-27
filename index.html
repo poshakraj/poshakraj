@@ -7580,6 +7580,8 @@ function deepLinkSubKey(cat, raw){
 }
 function openDeepLinkSub(catRaw, subRaw){
   var cat = deepLinkCatKey(catRaw);
+  /* পুরনো ফোল্ডারের লিংক নতুন কাপল শাড়ি ফোল্ডারে যাবে */
+  if (cat === 'Women' && (subRaw === 'saree-panjabi-couple' || subRaw === 'sada-couple-set')) subRaw = 'couple-saree';
   var key = cat ? deepLinkSubKey(cat, subRaw) : '';
   if (!cat || !key) return false;
   DEEP_LINK_SUBCATS[cat].open(key);
