@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v47-couple-saree-three-piece-2026-12-27';
+const C='poshakraj-pwa-v48-couple-folder-covers-2026-12-27';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
