@@ -3641,7 +3641,17 @@ if(window.NEW_PRODUCTS_20261225){PRODUCTS.push.apply(PRODUCTS,window.NEW_PRODUCT
   if(window.NEW_PRODUCTS_SHOPBASE_COUPLE2_20261227){PRODUCTS.push.apply(PRODUCTS,window.NEW_PRODUCTS_SHOPBASE_COUPLE2_20261227);}
   if(window.NEW_PRODUCTS_SHOPBASE_COUPLE3_20261227){PRODUCTS.push.apply(PRODUCTS,window.NEW_PRODUCTS_SHOPBASE_COUPLE3_20261227);}
   if(window.NEW_PRODUCTS_COUPLE8_20261227){PRODUCTS.push.apply(PRODUCTS,window.NEW_PRODUCTS_COUPLE8_20261227);}
-  PRODUCTS.forEach(function(p){if(p.id>=1252&&p.id<=1427){p.cat="Women";p.sub="কাপল শাড়ি ও কাপল থ্রিপিস";}});
+  /* বসের নির্দেশ 2026-12-27: কাপল শাড়ি ও কাপল থ্রি পিস আলাদা ফোল্ডার;
+     "সাদা কাপল সেট" ফোল্ডার বাদ — ওর প্রোডাক্টও ধরন অনুযায়ী এই দুই ফোল্ডারে।
+     নাম/ফেব্রিক/বিবরণে কামিজ-সালোয়ার-ওড়নাসহ থ্রিপিস হলে কাপল থ্রি পিস, বাকি শাড়ি কাপল। */
+  PRODUCTS.forEach(function(p){
+    if(p.id>=1252&&p.id<=1427){p.cat="Women";}
+    if(p.sub==="কাপল শাড়ি ও কাপল থ্রিপিস"||p.sub==="সাদা কাপল সেট"){
+      var txt=(p.name||"")+" "+(p.fabric||"")+" "+(p.desc||"");
+      p.cat="Women";
+      p.sub=(/থ্রিপিস|থ্রি-পিস|থ্রী পিস/.test(p.name||"")||(/কামিজ/.test(txt)&&!/শাড়ি|শাড়ি/.test(p.name||"")))?"কাপল থ্রি পিস":"কাপল শাড়ি";
+    }
+  });
   /* বসের নির্দেশে 2026-12-25 রাত: উইন্টার ফার হুড ক্যাপ (id 545) লেডিস উইন্টার / মোজা ও ক্যাপ ফোল্ডারের সবার প্রথমে। নতুন প্রোডাক্টের মতোই PRODUCTS-এর শেষে সরানো হলো, যাতে ফোল্ডারে প্রথমে দেখায়। দাম/ছবি/ডিটেইলস অপরিবর্তিত, মোট 915টাই থাকবে। */
   (function(){ for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === 545) { PRODUCTS.push(PRODUCTS.splice(i, 1)[0]); break; } } })();
 
@@ -4388,10 +4398,10 @@ var WOMEN_SUBCATS = [
   {key:'hijab-niqab', label:'হিজাব ও নিকাব', img:''},
   {key:'saree', label:'শাড়ি', img:'https://poshakraj.netlify.app/assets/d6b79521e4241e79.webp'},
   {key:'japanese-silk-saree', label:'জাপানি সিল্কের শাড়ি', img:'https://poshakraj.netlify.app/assets/c3b39a4d60b2d2a8.webp'},
-  {key:'saree-panjabi-couple', label:'কাপল শাড়ি ও কাপল থ্রিপিস', img:'https://poshakraj.netlify.app/assets/03bc5bc4c34e511e.webp'},
+  {key:'couple-saree', label:'কাপল শাড়ি', img:'https://poshakraj.netlify.app/assets/03bc5bc4c34e511e.webp'},
+  {key:'couple-three-piece', label:'কাপল থ্রি পিস', img:'https://poshakraj.netlify.app/assets/70ce9c33b24168d3.webp'},
   {key:'jimichu-saree', label:'জিমিচু শাড়ি', img:'https://poshakraj.netlify.app/assets/2012d8b87c8bd3a1.webp'},
   {key:'premium-saree', label:'প্রিমিয়াম শাড়ি', img:'https://poshakraj.netlify.app/assets/8e61eff86915d2ab.webp'},
-  {key:'sada-couple-set', label:'সাদা কাপল সেট', img:'https://poshakraj.netlify.app/assets/2f1a67c8fb254859.webp'},
   {key:'gown-skirt', label:'গাউন/স্কার্ট', img:'https://poshakraj.netlify.app/assets/84d1f15f0ed764fd.webp'},
   {key:'pants', label:'লেডিস প্যান্ট', img:'https://poshakraj.netlify.app/assets/26bb3ed6cf623087.webp'}
 ];
@@ -4402,7 +4412,7 @@ function womenSubcatKey(p){
      sub দেখে নয়, পণ্য ধরে বসানো */
   if (p.id === 157) return 'abaya';
   if (p.id === 163 || p.id === 165) return 'borka';
-  var bySub = {'লেডিস হুডি':'hoodie','শেরপা জ্যাকেট':'hoodie','সোয়েটশার্ট ও সোয়েটার':'sweatshirt','কাপল সেট':'couple','কাপল হুডি সেট':'couple','ওভারকোট ও পঞ্চো':'overcoat','লেডিস প্যান্ট':'pants','জ্যাকেট ও ভেস্ট':'jacket','শাড়ি':'saree','শাড়ি':'saree','গাউন/স্কার্ট':'gown-skirt','থ্রি-পিস':'three-piece','নারীদের থ্রি-পিস ও ড্রেস':'three-piece','টু-পিস':'two-piece','কুর্তি':'kurti','আবায়া':'abaya','আবায়া':'abaya','বোরকা':'borka','হিজাব ও নিকাব':'hijab-niqab','জাপানি সিল্কের শাড়ি':'japanese-silk-saree','শাড়ি পাঞ্জাবি কাপল সেট':'saree-panjabi-couple','কাপল শাড়ি ও কাপল থ্রিপিস':'saree-panjabi-couple','জিমিচু শাড়ি':'jimichu-saree','প্রিমিয়াম শাড়ি':'premium-saree','সাদা কাপল সেট':'sada-couple-set','শাল':'shawl','মোজা ও ক্যাপ':'socks-cap'};
+  var bySub = {'লেডিস হুডি':'hoodie','শেরপা জ্যাকেট':'hoodie','সোয়েটশার্ট ও সোয়েটার':'sweatshirt','কাপল সেট':'couple','কাপল হুডি সেট':'couple','ওভারকোট ও পঞ্চো':'overcoat','লেডিস প্যান্ট':'pants','জ্যাকেট ও ভেস্ট':'jacket','শাড়ি':'saree','শাড়ি':'saree','গাউন/স্কার্ট':'gown-skirt','থ্রি-পিস':'three-piece','নারীদের থ্রি-পিস ও ড্রেস':'three-piece','টু-পিস':'two-piece','কুর্তি':'kurti','আবায়া':'abaya','আবায়া':'abaya','বোরকা':'borka','হিজাব ও নিকাব':'hijab-niqab','জাপানি সিল্কের শাড়ি':'japanese-silk-saree','শাড়ি পাঞ্জাবি কাপল সেট':'couple-saree','কাপল শাড়ি':'couple-saree','কাপল থ্রি পিস':'couple-three-piece','জিমিচু শাড়ি':'jimichu-saree','প্রিমিয়াম শাড়ি':'premium-saree','শাল':'shawl','মোজা ও ক্যাপ':'socks-cap'};
   /* পঞ্চোর sub পুরনো থ্রি-পিসের ঘরে থাকলেও সেটা ওভারকোটের টাইলেই যাবে */
   if (/পঞ্চো|poncho/i.test(name)) return 'overcoat';
   if (bySub[sub]) return bySub[sub];
@@ -4925,6 +4935,7 @@ function winterGroupKey(p){
   }
   if (p.id === 174) return 'winter-men';
   if (p.cat === 'Women'){
+    if (sub === 'কাপল শাড়ি' || sub === 'কাপল থ্রি পিস') return null;
     if (['লেডিস হুডি', 'সোয়েটশার্ট ও সোয়েটার', 'কাপল সেট', 'কাপল হুডি সেট', 'ওভারকোট ও পঞ্চো', 'জ্যাকেট ও ভেস্ট', 'লেডিস জ্যাকেট', 'শীতের পোশাক', 'সোয়েটার', 'কার্ডিগান', 'হুডি', 'শাল', 'মোজা ও ক্যাপ'].indexOf(sub) > -1) return 'winter-women';
     var wname = (p.name || '') + ' ' + sub;
     if (/হুডি|hoodie|সোয়েটার|sweater|সোয়েটশার্ট|sweatshirt|জ্যাকেট|jacket|শেরপা|sherpa|পঞ্চো|poncho|ওভারকোট|overcoat|কার্ডিগান|cardigan|শীতের|winter|মোজা|socks/i.test(wname)) return 'winter-women';
@@ -5556,7 +5567,7 @@ function orderSizeControl(p, saved, fieldId){
        তালিকায় দেখানো হয়, যাতে হাতে লিখতে না হয়। */
     var noSizeSub = /শাড়ি|শাল|ক্যাপ/.test(p.sub || '');
     if (noSizeSub || p.cat === 'Gadget' || p.cat === 'Home' || p.cat === 'Foods' || p.cat === 'Beauty' || p.cat === 'Jewelry' || p.cat === 'Accessories' || p.cat === 'Sports' || p.cat === 'Bags' || p.sub === 'খেলনা' || p.sub === 'মোজা' || p.sub === 'ছেলেদের ব্যাগ' ||
-        (p.sub === 'সাদা কাপল সেট' && /শাড়ি/.test(p.name || '') && !/পাঞ্জাবি/.test(p.name || ''))){
+        (p.sub === 'কাপল শাড়ি' && /শাড়ি/.test(p.name || '') && !/পাঞ্জাবি/.test(p.name || ''))){
       return fixedHtml('প্রযোজ্য নয়');
     }
     var defaultSizes = {
