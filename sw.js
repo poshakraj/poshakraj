@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v51-sharee-panjabi-combo-2026-12-27';
+const C='poshakraj-pwa-v52-nexa-cosmetics-2026-12-27';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
