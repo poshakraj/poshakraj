@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v57-gallery-2026-12-29';
+const C='poshakraj-pwa-v58-catcovers-2026-12-29';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
