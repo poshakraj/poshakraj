@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v60-newproducts-2026-12-30';
+const C='poshakraj-pwa-v61-no-login-gate-2026-12-30';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
