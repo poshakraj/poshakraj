@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v63-folder-covers-2026-12-31';
+const C='poshakraj-pwa-v64-folder-covers-2026-12-31';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
