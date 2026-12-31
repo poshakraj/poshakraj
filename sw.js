@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v68-ladies-bag-price-minus100-2026-12-31';
+const C='poshakraj-pwa-v69-nexa33-2027-01-01';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
