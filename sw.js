@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v71-jeep-hoodie-2027-01-01';
+const C='poshakraj-pwa-v72-jeep-hoodie-photos-2027-01-01';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
