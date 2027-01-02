@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v73-new-products-2027-01-02';
+const C='poshakraj-pwa-v74-embroidery-hoodie-2027-01-02';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
